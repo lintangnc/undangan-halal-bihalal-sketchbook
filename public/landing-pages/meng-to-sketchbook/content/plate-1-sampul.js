@@ -6,7 +6,7 @@ import { EVENT_CONFIG } from "./config.js";
  */
 export const PLATE_1_SAMPUL = {
   roman: "I",
-  shortTitle: "Halaman",
+  shortTitle: "Cover Undangan",
   specimen: "",
   chapter: "UNDANGAN HALAL BIHALAL",
   image: "meng-to-sketchbook/plate-01-hb-cover.jpg",
@@ -16,7 +16,7 @@ export const PLATE_1_SAMPUL = {
   footer: `· ${EVENT_CONFIG.dateDisplay}`,
 
   // Teks halaman kanan
-  kicker: `Undangan Silaturahmi`,
+  kicker: `Undangan Silaturahmi `,
   title: EVENT_CONFIG.eventTitle,
   greetingItalic: "Taqabbalallahu minna wa minkum, Minal 'Aidin wal Faizin.",
   openingText:

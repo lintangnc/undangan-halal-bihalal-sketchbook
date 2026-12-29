@@ -283,16 +283,18 @@ body {
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(var(--ink-rgb), 0.12);
-  padding: 5px 15px 5px 12px;
+  padding: 4px 15px 4px 7px;
   border-radius: 999px;
   box-shadow: 0 4px 14px rgba(38, 28, 18, 0.07);
 }
 
-.brand-star {
-  width: 15px;
-  height: 15px;
-  color: var(--sage);
+.brand-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  display: block;
   flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(35, 28, 18, 0.18);
 }
 
 .topbar-brand small {
@@ -342,6 +344,24 @@ body {
   width: 14px;
   height: 14px;
   flex-shrink: 0;
+}
+
+.pill-btn--toc {
+  font-weight: 500;
+  padding: 7px 14px 7px 12px;
+  border-color: rgba(74, 99, 81, 0.28);
+  color: var(--sage-dark);
+}
+
+.pill-btn--toc .toc-icon {
+  width: 17px;
+  height: 17px;
+  color: var(--sage);
+  transition: transform 200ms ease;
+}
+
+.pill-btn--toc:hover .toc-icon {
+  transform: scale(1.08);
 }
 
 /* ======================================================
