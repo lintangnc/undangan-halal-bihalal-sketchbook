@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#455c4b" />
+      <stop offset="55%" stop-color="#354a3b" />
+      <stop offset="100%" stop-color="#26362b" />
+    </linearGradient>
+    <radialGradient id="glow" cx="32" cy="34" r="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f5d996" stop-opacity="0.42" />
+      <stop offset="65%" stop-color="#c6a15b" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#c6a15b" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="gold" x1="20" y1="12" x2="44" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ebd095" />
+      <stop offset="50%" stop-color="#c9a259" />
+      <stop offset="100%" stop-color="#9e7434" />
+    </linearGradient>
+    <linearGradient id="lanternLight" x1="32" y1="26" x2="32" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fffaf0" />
+      <stop offset="100%" stop-color="#f2cd7c" />
+    </linearGradient>
+  </defs>
+
+  <!-- Archival sage bookplate tile -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)" />
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#glow)" />
+  <rect x="5.5" y="5.5" width="53" height="53" rx="11" stroke="url(#gold)" stroke-width="1.35" stroke-opacity="0.78" />
+
+  <!-- Subtle 8-pointed Rub el Hizb Islamic star frame -->
+  <g stroke="#e6c884" stroke-opacity="0.24" stroke-width="1">
+    <rect x="15" y="15" width="34" height="34" rx="2" />
+    <rect x="15" y="15" width="34" height="34" rx="2" transform="rotate(45 32 32)" />
+  </g>
+
+  <!-- Hanging Syawal Fanoos Lantern -->
+  <line x1="32" y1="6" x2="32" y2="15" stroke="url(#gold)" stroke-width="1.8" stroke-linecap="round" />
+  <circle cx="32" cy="16.5" r="2.1" stroke="url(#gold)" stroke-width="1.5" />
+
+  <!-- Lantern dome -->
+  <path d="M24.5 23.5 C24.5 19.2 28.2 17.8 32 17.8 C35.8 17.8 39.5 19.2 39.5 23.5 Z" fill="url(#gold)" />
+  <rect x="22.5" y="23.2" width="19" height="2.4" rx="1.2" fill="url(#gold)" />
+
+  <!-- Lantern body & glowing arched window -->
+  <path d="M23.8 25.6 L40.2 25.6 L37.6 44.2 L26.4 44.2 Z" fill="url(#gold)" />
+  <path d="M28.2 31.4 C28.2 28.4 30 27.2 32 27.2 C34 27.2 35.8 28.4 35.8 31.4 L35 42.2 L29 42.2 Z" fill="url(#lanternLight)" />
+
+  <!-- Lantern base & finial -->
+  <rect x="24.5" y="44" width="15" height="2.2" rx="1.1" fill="url(#gold)" />
+  <path d="M27.2 46.2 L36.8 46.2 L33.6 50.2 L30.4 50.2 Z" fill="url(#gold)" />
+  <line x1="32" y1="50.2" x2="32" y2="54.5" stroke="url(#gold)" stroke-width="1.5" stroke-linecap="round" />
+  <circle cx="32" cy="55.5" r="1.4" fill="#ebd095" />
+
+  <!-- Subtle ketupat diamond sparkles -->
+  <path d="M13 32 L15 30 L17 32 L15 34 Z" fill="#e6c884" fill-opacity="0.72" />
+  <path d="M47 32 L49 30 L51 32 L49 34 Z" fill="#e6c884" fill-opacity="0.72" />
+</svg>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Halal Bihalal — Buku Undangan Silaturahmi</title>
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="stylesheet" href="meng-to-sketchbook/styles.css" />
+</head>
+
+<body>
+  <div class="atelier" id="atelier">
+    <!-- Cahaya lentera hangat & partikel kilau emas Syawal -->
+    <div class="lantern-glow" aria-hidden="true"></div>
+    <div class="syawal-motes" aria-hidden="true">
+      <span class="mote"></span>
+      <span class="mote"></span>
+      <span class="mote"></span>
+      <span class="mote"></span>
+      <span class="mote"></span>
+      <span class="mote"></span>
+    </div>
+
+    <!-- Siluet Lentera Syawal (Fanoos) berayun lembut -->
+    <svg class="lantern-pendant lantern-pendant--left" viewBox="0 0 120 260" fill="none" aria-hidden="true">
+      <line x1="60" y1="0" x2="60" y2="76" stroke="#4a3e2e" stroke-width="2" />
+      <circle cx="60" cy="82" r="6" stroke="#4a3e2e" stroke-width="2" />
+      <path d="M40 112 C40 94 52 88 60 88 C68 88 80 94 80 112 Z" fill="#4a3e2e" />
+      <path d="M34 114 L86 114 L78 192 L42 192 Z" fill="#4a3e2e" fill-opacity="0.82" />
+      <path d="M50 126 C50 118 70 118 70 126 L68 178 L52 178 Z" fill="#f7f2e7" fill-opacity="0.72" />
+      <path d="M42 194 L78 194 L66 214 L54 214 Z" fill="#4a3e2e" />
+      <line x1="60" y1="214" x2="60" y2="238" stroke="#4a3e2e" stroke-width="2" />
+      <circle cx="60" cy="242" r="4" fill="#4a3e2e" />
+    </svg>
+
+    <svg class="lantern-pendant lantern-pendant--right" viewBox="0 0 120 230" fill="none" aria-hidden="true">
+      <line x1="60" y1="0" x2="60" y2="56" stroke="#4a3e2e" stroke-width="2" />
+      <circle cx="60" cy="62" r="5" stroke="#4a3e2e" stroke-width="2" />
+      <path d="M43 88 C43 73 53 68 60 68 C67 68 77 73 77 88 Z" fill="#4a3e2e" />
+      <path d="M38 90 L82 90 L75 158 L45 158 Z" fill="#4a3e2e" fill-opacity="0.8" />
+      <path d="M52 102 C52 95 68 95 68 102 L66 146 L54 146 Z" fill="#f7f2e7" fill-opacity="0.72" />
+      <path d="M45 160 L75 160 L65 176 L55 176 Z" fill="#4a3e2e" />
+      <line x1="60" y1="176" x2="60" y2="196" stroke="#4a3e2e" stroke-width="2" />
+      <circle cx="60" cy="200" r="3.5" fill="#4a3e2e" />
+    </svg>
+
+    <!-- Bayangan daun zaitun lembut di sudut bawah -->
+    <svg class="botanical-shadow botanical-shadow--bl" viewBox="0 0 400 400" aria-hidden="true">
+      <g fill="#2e3b2f">
+        <path d="M-20,360 C60,330 135,280 190,205 C140,215 82,245 30,285 Z" />
+        <path d="M40,410 C95,355 145,295 168,220 C122,255 78,308 40,410 Z" />
+        <path d="M120,420 C165,370 220,310 250,248 C196,280 148,330 120,420 Z" />
+      </g>
+    </svg>
+    <svg class="botanical-shadow botanical-shadow--br" viewBox="0 0 400 400" aria-hidden="true">
+      <g fill="#2e3b2f">
+        <path d="M420,360 C340,330 265,280 210,205 C260,215 318,245 370,285 Z" />
+        <path d="M360,410 C305,355 255,295 232,220 C278,255 322,308 360,410 Z" />
+        <path d="M280,420 C235,370 180,310 150,248 C204,280 252,330 280,420 Z" />
+      </g>
+    </svg>
+
+    <!-- Header Atas — Halal Bihalal (teks diatur dari content/config.js) -->
+    <header class="topbar">
+      <div class="topbar-group">
+        <div class="topbar-brand">
+          <svg class="brand-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+            aria-hidden="true">
+            <rect x="5" y="5" width="14" height="14" />
+            <rect x="5" y="5" width="14" height="14" transform="rotate(45 12 12)" />
+            <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none" />
+          </svg>
+          <span id="header-title">Halal Bihalal</span>
+          <small id="header-subtitle">1448 H · Silaturahmi</small>
+        </div>
+      </div>
+      <div class="topbar-group">
+        <button type="button" class="pill-btn" id="btn-index" aria-expanded="false" aria-controls="index-drawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round" />
+          </svg>
+          <span>Indeks</span>
+        </button>
+        <button type="button" class="pill-btn" id="btn-loupe-top" aria-pressed="false" title="Kaca Pembesar (Tekan M)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.8-3.8" stroke-linecap="round" />
+          </svg>
+          <span class="hide-mobile">Kaca Pembesar</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Panggung Buku Sketsa 3D -->
+    <main class="stage" id="stage">
+      <div class="book-rig" id="book-rig">
+        <div class="book-cover">
+          <div class="book-spread" id="book-spread" role="region" aria-live="polite"
+            aria-label="Buku Sketsa Undangan Halal Bihalal">
+            <section class="page page--left" aria-label="Ilustrasi Plate">
+              <div class="page-meta-top">
+                <span class="plate-roman" id="left-roman">PLATE I</span>
+                <span id="left-specimen">FIG. 01 · SAMPUL SYAWAL</span>
+              </div>
+              <div class="plate-canvas" id="plate-canvas">
+                <div class="plate-frame" id="plate-frame">
+                  <img id="plate-image" class="plate-art" src="meng-to-sketchbook/plate-01-hb-cover.jpg"
+                    alt="Ilustrasi Sampul Halal Bihalal" draggable="false" />
+                  <div class="plate-stamp" id="plate-stamp">Lentera Syawal &amp; Ketupat Zaitun</div>
+                </div>
+              </div>
+              <div class="page-meta-bottom">
+                <span id="left-caption">Gerbang silaturahmi · cat air &amp; tinta sepia di kertas katun</span>
+                <span id="left-folio">hal. 01</span>
+              </div>
+              <button type="button" class="corner-cue corner-cue--prev" id="corner-prev" aria-label="Halaman Sebelumnya"
+                title="Halaman Sebelumnya"></button>
+            </section>
+
+            <div class="book-gutter" aria-hidden="true"></div>
+
+            <section class="page page--right" aria-label="Isi Undangan">
+              <div class="page-meta-top">
+                <span id="right-chapter">UNDANGAN HALAL BIHALAL</span>
+                <span id="right-page-num">I / IV</span>
+              </div>
+              <div class="page-scroll" id="right-content"></div>
+              <div class="page-meta-bottom">
+                <span id="right-footer-note">Halal Bihalal · Silaturahmi</span>
+                <span id="right-folio">hal. 02</span>
+              </div>
+              <button type="button" class="corner-cue corner-cue--next" id="corner-next" aria-label="Halaman Berikutnya"
+                title="Halaman Berikutnya"></button>
+            </section>
+
+            <div class="turn-overlay" id="turn-overlay" aria-hidden="true">
+              <div class="turn-shadow" id="turn-shadow"></div>
+              <div class="turn-leaf" id="turn-leaf">
+                <div class="turn-leaf-face turn-leaf-face--front"></div>
+                <div class="turn-leaf-face turn-leaf-face--back"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Kaca Pembesar Optik -->
+    <div class="loupe" id="loupe" role="application"
+      aria-label="Kaca pembesar optik yang dapat digeser di atas ilustrasi">
+      <div class="loupe-lens">
+        <div class="loupe-canvas" id="loupe-canvas"></div>
+      </div>
+      <div class="loupe-handle" aria-hidden="true"></div>
+      <div class="loupe-hint">Geser di atas sketsa · 2.3×</div>
+    </div>
+
+    <!-- Dock Navigasi Bawah -->
+    <nav class="dock" aria-label="Navigasi Buku Sketsa Halal Bihalal">
+      <button type="button" class="dock-btn" id="btn-prev" aria-label="Plate Sebelumnya">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="hide-mobile">Balik</span>
+      </button>
+      <div class="dock-plate-readout" id="dock-readout">Plate I · Sampul</div>
+      <button type="button" class="dock-btn" id="btn-next" aria-label="Plate Berikutnya">
+        <span class="hide-mobile">Lanjut</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+
+      <div class="dock-sep hide-mobile"></div>
+
+      <button type="button" class="dock-btn hide-mobile" id="btn-loupe-dock" aria-pressed="false"
+        title="Aktifkan Kaca Pembesar (M)">
+        Loupe
+      </button>
+    </nav>
+
+    <!-- Laci Indeks Editorial -->
+    <div class="index-backdrop" id="index-backdrop"></div>
+    <aside class="index-drawer" id="index-drawer" aria-label="Daftar Isi Empat Plate Halal Bihalal">
+      <div class="index-header">
+        <div>
+          <div class="kicker" style="margin-bottom:2px;">Daftar Isi</div>
+          <div class="index-title">Undangan Halal Bihalal</div>
+        </div>
+        <button type="button" class="pill-btn" id="btn-index-close" aria-label="Tutup Daftar Isi">✕</button>
+      </div>
+      <div class="index-list" id="index-list"></div>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script type="module" src="meng-to-sketchbook/js/sketchbook.js"></script>
+</body>
+
+</html>

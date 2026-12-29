@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Undangan Halal Bihalal — Sketchbook Edition
 
-## Getting Started
+Website undangan digital **Halal Bihalal** bergaya buku sketsa botani (*sketchbook*) interaktif yang dibangun dengan Next.js App Router dan halaman *renderer* HTML/CSS/ES Modules mandiri tanpa ketergantungan jaringan eksternal.
 
-First, run the development server:
+## Fitur Utama
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **4 Lembar Ilustrasi Cat Air (Plate I – IV)**
+  - **Plate I — Sampul**: Ilustrasi gerbang botani Syawal (lentera, ketupat, melati & zaitun), sapaan personal nama tamu (`?to=Nama+Tamu`), jadwal, tempat acara, serta hitung mundur *realtime* (Hari · Jam · Menit · Detik).
+  - **Plate II — Catatan Silaturahmi**: Narasi sambutan dan makna kebersamaan Halal Bihalal (Bagian 01–04) dalam format *folio timeline*.
+  - **Plate III — Rangkaian Acara & Lokasi**: Susunan acara, palet *dress code*, alamat lengkap, tombol langsung ke **Google Maps**, dan tombol **Salin Alamat**.
+  - **Plate IV — Konfirmasi Kehadiran**: Form konfirmasi tamu (Nama, Status Kehadiran, Ucapan & Pesan Silaturahmi) beserta buku tamu *live* tersimpan di `localStorage`.
+- **Interaksi & Animasi Khas Sketchbook Halal Bihalal**
+  - Efek balik halaman 3D (*curled page turn*) dengan kilau tepian keemasan hangat — mendukung klik sudut kertas, tombol navigasi, *swipe* layar sentuh, serta pintasan keyboard (`←` / `→`, `1`–`4`, `M`, `I`, `Esc`).
+  - **Kaca Pembesar Optik (Loupe)** berbingkai kuningan (`2.3×`) yang dapat digeser di atas ilustrasi.
+  - Atmosfer meja kertas katun dengan siluet lentera Syawal (*fanoos*) berayun lembut, bayangan daun zaitun, dan partikel kilau emas tipis (*mendukung `prefers-reduced-motion`*).
+  - **Skala Responsif Otomatis**: Otomatis **100%** di layar desktop (`> 1024px`) dan **85%** di layar tablet/mobile (`<= 1024px`) tanpa perlu atur zoom manual.
+- **100% Aset Lokal**: Seluruh ilustrasi cat air, tekstur kertas katun, dan font lokal (`Instrument Serif` & `Newsreader` `.woff2`) tersimpan di proyek.
+
+## Struktur Folder Konten (Mudah Diedit)
+
+Untuk mengubah kata-kata, jadwal, alamat, atau link Google Maps, cukup edit file-file di bawah `public/landing-pages/meng-to-sketchbook/content/`:
+
+```text
+public/landing-pages/
+├── meng-to-sketchbook.html            # Kerangka HTML utama
+└── meng-to-sketchbook/
+    ├── styles.css                     # Tampilan, warna, layout & animasi Halal Bihalal
+    ├── content/
+    │   ├── config.js                  # Header, tanggal, jam, tempat, alamat & link Google Maps
+    │   ├── plate-1-sampul.js          # Teks Plate I (Sampul)
+    │   ├── plate-2-folio.js           # Teks Plate II (Catatan Silaturahmi)
+    │   ├── plate-3-acara.js           # Teks Plate III (Rangkaian Acara & Dress Code)
+    │   └── plate-4-konfirmasi.js      # Teks Plate IV (Form Konfirmasi & Ucapan Awal)
+    ├── js/
+    │   ├── renderers.js               # Template HTML tiap plate
+    │   └── sketchbook.js              # Engine interaksi (balik halaman 3D, loupe, tilt, RSVP)
+    ├── fonts/                         # Font lokal Instrument Serif & Newsreader (.woff2)
+    └── *.jpg                          # Ilustrasi cat air & tekstur kertas katun
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Komponen host React *lazy-loaded* berada di `effects/meng-to-sketchbook-landing-page/` dan dipasang di `app/page.tsx`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Personalisasi Nama Tamu
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Tambahkan parameter `?to=` pada URL untuk menampilkan nama tamu secara otomatis di halaman Sampul dan form Konfirmasi:
 
-## Learn More
+```text
+https://domain-anda.com/?to=Bpk.+Dimas+%26+Keluarga
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Menjalankan Secara Lokal
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Proyek ini menggunakan **Bun** dan **Next.js 16**.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+# Install dependensi
+bun install
 
-## Deploy on Vercel
+# Jalankan server pengembangan
+bun run dev
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Buka `http://localhost:3000` di browser.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Build Produksi & Pemeriksaan
+
+```bash
+bunx tsc --noEmit
+bun run lint
+bun run build
+bun run start
+```
+
+## Teknologi
+
+- [Next.js 16](https://nextjs.org/) (App Router + Turbopack)
+- React 19 & TypeScript
+- Tailwind CSS 4
+- Vanilla HTML5, CSS3 3D Transforms & Native ES Modules
+- Local Fonts (`Instrument Serif` & `Newsreader`)
