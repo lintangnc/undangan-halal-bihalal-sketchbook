@@ -48,6 +48,16 @@ Tambahkan parameter `?to=` pada URL untuk menampilkan nama tamu secara otomatis 
 https://domain-anda.com/?to=Bpk.+Dimas+%26+Keluarga
 ```
 
+## Setup Database RSVP di Vercel (Upstash Redis — Gratis)
+
+Agar konfirmasi kehadiran & ucapan dari setiap perwakilan keluarga tersimpan bersama dan bisa dilihat semua tamu secara *live*:
+
+1. Buka proyek Anda di **Vercel Dashboard** → tab **Storage** → klik **Create Database** → pilih **Upstash Redis** (paket gratis / *Free Tier*).
+2. Hubungkan database tersebut ke proyek Vercel Anda (**Connect Project**) — Vercel otomatis mengisi environment variables `UPSTASH_REDIS_REST_URL` dan `UPSTASH_REDIS_REST_TOKEN`.
+3. Lakukan **Redeploy** satu kali. Endpoint `/api/rsvp` akan otomatis aktif dan indikator **Live** akan muncul pada daftar konfirmasi di Plate IV.
+
+> Tanpa environment variable (misalnya saat mencoba secara lokal), form RSVP tetap berjalan mulus menggunakan *fallback* `localStorage`. Lihat `.env.example` untuk pengujian lokal dengan Upstash Redis.
+
 ## Menjalankan Secara Lokal
 
 Proyek ini menggunakan **Bun** dan **Next.js 16**.

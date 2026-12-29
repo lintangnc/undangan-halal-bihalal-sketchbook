@@ -1148,15 +1148,64 @@ body {
   min-height: 58px;
 }
 
-.wishes-list {
-  margin-top: 12px;
-  display: grid;
+.rsvp-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 8px;
+  margin-bottom: 8px;
+}
+
+.rsvp-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rsvp-stat-pill {
+  font-family: var(--font-ui);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sage-dark);
+  background: var(--sage-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.rsvp-live-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-ui);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+}
+
+.rsvp-live-dot::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4e8a5c;
+}
+
+.wishes-list {
+  margin-top: 6px;
+  display: grid;
+  gap: 7px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(74, 99, 81, 0.28) transparent;
 }
 
 .wish-item {
-  padding: 9px 11px;
-  background: rgba(255, 252, 245, 0.6);
+  padding: 8px 11px;
+  background: rgba(255, 252, 245, 0.64);
   border: 1px solid var(--ink-faint);
   border-radius: 4px;
 }
@@ -1166,12 +1215,12 @@ body {
   align-items: baseline;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 3px;
+  margin-bottom: 2px;
 }
 
 .wish-author {
   font-family: var(--font-heading);
-  font-size: 1.05rem;
+  font-size: 1.04rem;
   color: var(--ink);
 }
 
@@ -1184,12 +1233,42 @@ body {
   background: var(--sage-soft);
   padding: 2px 7px;
   border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.wish-badge--warm {
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+}
+
+.wish-badge--muted {
+  color: var(--ink-muted);
+  background: rgba(var(--ink-rgb), 0.07);
 }
 
 .wish-text {
-  font-size: 0.82rem;
-  line-height: 1.45;
+  font-size: 0.81rem;
+  line-height: 1.42;
   color: var(--ink-soft);
+}
+
+.wish-time {
+  margin-top: 4px;
+  font-family: var(--font-ui);
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.wish-empty {
+  padding: 12px;
+  text-align: center;
+  font-style: italic;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  background: rgba(255, 252, 245, 0.5);
+  border: 1px dashed var(--ink-faint);
+  border-radius: 4px;
 }
 
 /* ======================================================

@@ -52,6 +52,9 @@ const state = {
   coarsePointer: window.matchMedia("(pointer: coarse)").matches,
   hidden: document.hidden,
   wishes: loadWishes(),
+  rsvpMode: "local",
+  rsvpLoading: false,
+  rsvpSubmitting: false,
 };
 
 const el = {
@@ -201,6 +204,42 @@ function applyPlateContent(index, animateContent) {
   updateCountdown();
   syncIndexActiveState();
   updateLoupeProjection();
+
+  if (index === 3) {
+    fetchSharedRsvps({ silent: true });
+  }
+}
+
+async function fetchSharedRsvps({ silent = false } = {}) {
+  if (!silent) {
+    state.rsvpLoading = true;
+    if (state.plateIndex === 3) applyPlateContent(3, false);
+  }
+  try {
+    const res = await fetch("/api/rsvp", { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    if (data && data.mode === "upstash" && Array.isArray(data.entries)) {
+      state.rsvpMode = "upstash";
+      state.wishes = data.entries;
+    } else {
+      state.rsvpMode = "local";
+      state.wishes = loadWishes();
+    }
+  } catch {
+    state.rsvpMode = "local";
+    state.wishes = loadWishes();
+  } finally {
+    state.rsvpLoading = false;
+    if (state.plateIndex === 3) {
+      const msgEl = document.getElementById("rsvp-message");
+      const isTyping = msgEl && msgEl.value.trim().length > 0;
+      if (!isTyping) {
+        el.rightContent.innerHTML = PLATES[3].renderRight(state);
+        bindRightPageHandlers();
+      }
+    }
+  }
 }
 
 function goToPlate(targetIndex) {
@@ -257,8 +296,10 @@ function bindRightPageHandlers() {
 
   const rsvpForm = document.getElementById("rsvp-form");
   if (rsvpForm) {
-    rsvpForm.addEventListener("submit", (e) => {
+    rsvpForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (state.rsvpSubmitting) return;
+
       const fd = new FormData(rsvpForm);
       const name = String(fd.get("name") || "").trim();
       const attendance = String(
@@ -267,10 +308,49 @@ function bindRightPageHandlers() {
       const message = String(fd.get("message") || "").trim();
       if (!name || !message) return;
 
-      state.wishes.unshift({ name, attendance, message });
-      saveWishes(state.wishes);
-      applyPlateContent(state.plateIndex, false);
-      showToast(PLATE_4_KONFIRMASI.successToast);
+      state.rsvpSubmitting = true;
+      const submitBtn = document.getElementById("btn-rsvp-submit");
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Mengirim Konfirmasi…";
+      }
+
+      try {
+        const res = await fetch("/api/rsvp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, attendance, message }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || "Gagal menyimpan konfirmasi");
+        }
+
+        const entry = data.entry || {
+          name,
+          attendance,
+          message,
+          createdAt: new Date().toISOString(),
+        };
+
+        state.rsvpMode = data.mode === "upstash" ? "upstash" : "local";
+        state.wishes.unshift(entry);
+        if (state.rsvpMode === "local") {
+          saveWishes(state.wishes);
+        }
+
+        state.rsvpSubmitting = false;
+        el.rightContent.innerHTML = PLATES[3].renderRight(state);
+        bindRightPageHandlers();
+        showToast(PLATE_4_KONFIRMASI.successToast);
+      } catch (err) {
+        state.rsvpSubmitting = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = PLATE_4_KONFIRMASI.submitButton;
+        }
+        showToast(err instanceof Error ? err.message : "Gagal mengirim konfirmasi");
+      }
     });
   }
 }
@@ -566,6 +646,7 @@ const resizeObserver = new ResizeObserver(() => {
 ====================================================== */
 buildEditorialIndex();
 applyPlateContent(0, false);
+fetchSharedRsvps({ silent: true });
 
 PLATES.slice(1).forEach((p) => {
   const img = new Image();

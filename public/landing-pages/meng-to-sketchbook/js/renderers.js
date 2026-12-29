@@ -146,6 +146,22 @@ function renderPlateAcara() {
   `;
 }
 
+function formatShortDate(iso) {
+  if (!iso) return "";
+  try {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "";
+    return d.toLocaleDateString("id-ID", {
+      day: "numeric",
+      month: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  } catch {
+    return "";
+  }
+}
+
 function renderPlateKonfirmasi(state) {
   const c = PLATE_4_KONFIRMASI;
   const prefillName = state.hasCustomGuest ? state.guestName : "";
@@ -154,19 +170,35 @@ function renderPlateKonfirmasi(state) {
     .map((opt) => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`)
     .join("");
 
-  const wishesHtml = state.wishes
-    .map(
-      (w) => `
-        <article class="wish-item">
-          <div class="wish-head">
-            <span class="wish-author">${escapeHtml(w.name)}</span>
-            <span class="wish-badge">${escapeHtml(w.attendance)}</span>
-          </div>
-          <p class="wish-text">${escapeHtml(w.message)}</p>
-        </article>
-      `
-    )
-    .join("");
+  const hadirCount = state.wishes.filter(
+    (w) => w.attendance === "InsyaAllah Hadir"
+  ).length;
+
+  const wishesHtml = state.rsvpLoading
+    ? `<div class="wish-empty">Memuat daftar konfirmasi keluarga…</div>`
+    : state.wishes.length === 0
+      ? `<div class="wish-empty">Belum ada konfirmasi tercatat. Jadilah perwakilan keluarga pertama yang mengisi.</div>`
+      : state.wishes
+          .map((w) => {
+            const stamp = formatShortDate(w.createdAt);
+            const badgeClass =
+              w.attendance === "Berhalangan Hadir"
+                ? "wish-badge wish-badge--muted"
+                : w.attendance === "Masih Diusahakan"
+                  ? "wish-badge wish-badge--warm"
+                  : "wish-badge";
+            return `
+              <article class="wish-item">
+                <div class="wish-head">
+                  <span class="wish-author">${escapeHtml(w.name)}</span>
+                  <span class="${badgeClass}">${escapeHtml(w.attendance)}</span>
+                </div>
+                <p class="wish-text">${escapeHtml(w.message)}</p>
+                ${stamp ? `<div class="wish-time">${escapeHtml(stamp)}</div>` : ""}
+              </article>
+            `;
+          })
+          .join("");
 
   return `
     <div class="kicker">${ORNAMENT_SVG}<span>${escapeHtml(c.kicker)}</span></div>
@@ -175,7 +207,7 @@ function renderPlateKonfirmasi(state) {
     <form class="rsvp-form" id="rsvp-form">
       <div>
         <label class="field-label" for="rsvp-name">${escapeHtml(c.nameLabel)}</label>
-        <input id="rsvp-name" name="name" class="field-input" type="text" required placeholder="${escapeHtml(c.namePlaceholder)}" value="${escapeHtml(prefillName)}" />
+        <input id="rsvp-name" name="name" class="field-input" type="text" required maxlength="80" placeholder="${escapeHtml(c.namePlaceholder)}" value="${escapeHtml(prefillName)}" />
       </div>
       <div>
         <label class="field-label" for="rsvp-attendance">${escapeHtml(c.attendanceLabel)}</label>
@@ -183,14 +215,22 @@ function renderPlateKonfirmasi(state) {
       </div>
       <div>
         <label class="field-label" for="rsvp-message">${escapeHtml(c.messageLabel)}</label>
-        <textarea id="rsvp-message" name="message" class="field-textarea" required placeholder="${escapeHtml(c.messagePlaceholder)}"></textarea>
+        <textarea id="rsvp-message" name="message" class="field-textarea" required maxlength="400" placeholder="${escapeHtml(c.messagePlaceholder)}"></textarea>
       </div>
       <div class="action-row" style="margin-top:2px;">
-        <button type="submit" class="editorial-btn">${escapeHtml(c.submitButton)}</button>
+        <button type="submit" class="editorial-btn" id="btn-rsvp-submit"${state.rsvpSubmitting ? " disabled" : ""}>
+          ${state.rsvpSubmitting ? "Mengirim Konfirmasi…" : escapeHtml(c.submitButton)}
+        </button>
       </div>
     </form>
     <div class="hairline"></div>
-    <div class="kicker" style="margin-bottom:6px;">${escapeHtml(c.listHeading)} (${state.wishes.length})</div>
+    <div class="rsvp-summary-row">
+      <div class="kicker" style="margin-bottom:0;">${escapeHtml(c.listHeading)} (${state.wishes.length})</div>
+      <div class="rsvp-stats">
+        <span class="rsvp-stat-pill">${hadirCount} Hadir</span>
+        ${state.rsvpMode === "upstash" ? `<span class="rsvp-live-dot" title="Tersinkronisasi ke semua tamu">Live</span>` : ""}
+      </div>
+    </div>
     <div class="wishes-list" id="wishes-list">${wishesHtml}</div>
   `;
 }
