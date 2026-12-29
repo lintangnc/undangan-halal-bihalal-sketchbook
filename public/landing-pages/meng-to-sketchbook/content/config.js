@@ -16,7 +16,7 @@ export const EVENT_CONFIG = {
 
   // Lokasi & Google Maps
   venueName: "Wajan Sunda Resto",
-  fullAddress: "Jl. TB Simatupang No. 51a, Jakarta Selatan",
+  fullAddress: "Jl. TB Simatupang No. 51A, Jakarta Selatan",
   googleMapsUrl: "https://maps.app.goo.gl/uVdXVmJd9rESY5tS8",
 
   // Jadwal untuk file kalender (.ics) dalam format UTC (WIB = UTC+7, jadi kurangi 7 jam)

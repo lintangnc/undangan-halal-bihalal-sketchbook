@@ -31,15 +31,6 @@ export const PLATE_3_ACARA = {
     "12.00 · Jamuan Makan Siang & Foto Bersama",
   ],
 
-  dressCodeLabel: "Busana",
-  dressCodeNote: "Busana Muslim / Rapi bernuansa lembut:",
-  swatches: [
-    { name: "Ivory", color: "#f4ede0" },
-    { name: "Linen", color: "#d9ccb7" },
-    { name: "Sage", color: "#5a7360" },
-    { name: "Warm Gold", color: "#b8925a" },
-  ],
-
   locationTitle: "Lokasi & Alamat Lengkap",
   mapsButton: "Buka Lokasi (Google Maps) ↗",
   copyAddressButton: "Salin Alamat",

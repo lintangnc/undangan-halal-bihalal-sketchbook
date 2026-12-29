@@ -92,6 +92,8 @@ const el = {
   indexBackdrop: document.getElementById("index-backdrop"),
   indexDrawer: document.getElementById("index-drawer"),
   indexList: document.getElementById("index-list"),
+  swipeGuide: document.getElementById("swipe-guide"),
+  btnSwipeGuideOk: document.getElementById("btn-swipe-guide-ok"),
   toast: document.getElementById("toast"),
 };
 
@@ -163,6 +165,31 @@ function updateCountdown() {
 }
 
 const countdownInterval = window.setInterval(updateCountdown, 1000);
+
+/* ======================================================
+   PANDUAN GESER SETELAH SPLASH SCREEN (RAMAH USIA 50+)
+====================================================== */
+let swipeGuideTimer = null;
+
+function dismissSwipeGuide() {
+  if (swipeGuideTimer) {
+    window.clearTimeout(swipeGuideTimer);
+    swipeGuideTimer = null;
+  }
+  if (!el.swipeGuide) return;
+  el.swipeGuide.classList.remove("is-visible");
+  el.swipeGuide.setAttribute("aria-hidden", "true");
+}
+
+function showSwipeGuideAfterSplash() {
+  if (!el.swipeGuide) return;
+  swipeGuideTimer = window.setTimeout(() => {
+    if (state.plateIndex === 0) {
+      el.swipeGuide.classList.add("is-visible");
+      el.swipeGuide.setAttribute("aria-hidden", "false");
+    }
+  }, 850);
+}
 
 /* ======================================================
    SINKRONISASI LIVE RSVP (/api/rsvp -> Redis)
@@ -261,6 +288,7 @@ function applyPlateContent(index, animateContent) {
 }
 
 function goToPlate(targetIndex) {
+  dismissSwipeGuide();
   if (
     targetIndex < 0 ||
     targetIndex >= PLATES.length ||
@@ -596,6 +624,7 @@ function onKeyDown(e) {
   } else if (e.key === "i" || e.key === "I") {
     toggleIndexDrawer();
   } else if (e.key === "Escape") {
+    dismissSwipeGuide();
     toggleIndexDrawer(false);
     if (state.loupeVisible) setLoupeVisible(false);
   } else if (/^[1-4]$/.test(e.key)) {
@@ -668,6 +697,7 @@ const resizeObserver = new ResizeObserver(() => {
 buildEditorialIndex();
 applyPlateContent(0, false);
 fetchSharedRsvps({ silent: true });
+showSwipeGuideAfterSplash();
 
 PLATES.slice(1).forEach((p) => {
   const img = new Image();
@@ -683,6 +713,15 @@ el.btnLoupeDock.addEventListener("click", () => setLoupeVisible(!state.loupeVisi
 el.btnIndex.addEventListener("click", () => toggleIndexDrawer());
 el.btnIndexClose.addEventListener("click", () => toggleIndexDrawer(false));
 el.indexBackdrop.addEventListener("click", () => toggleIndexDrawer(false));
+
+if (el.btnSwipeGuideOk) {
+  el.btnSwipeGuideOk.addEventListener("click", dismissSwipeGuide);
+}
+if (el.swipeGuide) {
+  el.swipeGuide.addEventListener("click", (e) => {
+    if (e.target === el.swipeGuide) dismissSwipeGuide();
+  });
+}
 
 el.loupe.addEventListener("pointerdown", onLoupePointerDown);
 el.loupe.addEventListener("pointermove", onLoupePointerMove);
@@ -705,6 +744,7 @@ function teardown() {
   if (rafId !== null) window.cancelAnimationFrame(rafId);
   window.clearInterval(countdownInterval);
   window.clearInterval(rsvpPollInterval);
+  if (swipeGuideTimer) window.clearTimeout(swipeGuideTimer);
   if (toastTimer) window.clearTimeout(toastTimer);
   resizeObserver.disconnect();
   window.removeEventListener("pointermove", onWindowPointerMove);

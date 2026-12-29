@@ -23,8 +23,8 @@ export const PLATE_1_SAMPUL = {
     "Dengan penuh rasa syukur, kami mengundang Anda untuk hadir merajut kembali kehangatan silaturahmi dan saling memaafkan di hari yang fitri.",
   guestLabel: "Kepada Yang Terhormat",
   timeLabel: "Waktu",
-  primaryButton: "Buka Buku Sketsa →",
+  primaryButton: "Buka Lokasi (Google Maps) ↗",
   secondaryButton: "Konfirmasi Kehadiran",
   tipText:
-    "Tip: Klik sudut kertas, tekan panah ← / →, atau aktifkan Kaca Pembesar (M) untuk melihat detail sketsa cat air.",
+    "Geser layar ke kiri/kanan atau tekan tombol Selanjutnya di bawah untuk membuka halaman berikutnya.",
 };

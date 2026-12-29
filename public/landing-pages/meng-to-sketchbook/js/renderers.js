@@ -47,7 +47,18 @@ function renderPlateCover(state) {
       <div class="countdown-cell"><span class="countdown-num" data-cd="s">--</span><span class="countdown-lbl">Detik</span></div>
     </div>
     <div class="action-row">
-      <button type="button" class="editorial-btn" data-go-plate="1">${escapeHtml(c.primaryButton)}</button>
+      <a
+        class="editorial-btn"
+        href="${escapeHtml(EVENT_CONFIG.googleMapsUrl)}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 21s7-5.686 7-11a7 7 0 10-14 0c0 5.314 7 11 7 11z" />
+          <circle cx="12" cy="10" r="2.5" />
+        </svg>
+        <span>${escapeHtml(c.primaryButton)}</span>
+      </a>
       <button type="button" class="editorial-btn editorial-btn--ghost" data-go-plate="3">${escapeHtml(c.secondaryButton)}</button>
     </div>
     <p style="margin-top:12px;font-size:0.75rem;color:var(--ink-muted);font-style:italic;">
@@ -88,12 +99,6 @@ function renderPlateAcara() {
   const agendaHtml = c.agenda
     .map((line) => `<span>${escapeHtml(line)}</span>`)
     .join("");
-  const swatchesHtml = c.swatches
-    .map(
-      (s) =>
-        `<span class="swatch"><span class="swatch-dot" style="background:${escapeHtml(s.color)};"></span>${escapeHtml(s.name)}</span>`
-    )
-    .join("");
 
   return `
     <div class="kicker">${ORNAMENT_SVG}<span>${escapeHtml(c.kicker)}</span></div>
@@ -104,18 +109,11 @@ function renderPlateAcara() {
         <span class="detail-label">${escapeHtml(c.dateLabel)}</span>
         <span class="detail-val"><strong>${escapeHtml(EVENT_CONFIG.dateDisplay)}</strong></span>
       </div>
-      <div class="detail-row">
+      <div class="detail-row" style="border-bottom:0;padding-bottom:2px;">
         <span class="detail-label">${escapeHtml(c.timeLabel)}</span>
         <span class="detail-val">
           <strong>${escapeHtml(EVENT_CONFIG.timeDisplay)}</strong>
           <div class="agenda-mini">${agendaHtml}</div>
-        </span>
-      </div>
-      <div class="detail-row" style="border-bottom:0;padding-bottom:2px;">
-        <span class="detail-label">${escapeHtml(c.dressCodeLabel)}</span>
-        <span class="detail-val">
-          ${escapeHtml(c.dressCodeNote)}
-          <div class="swatch-row">${swatchesHtml}</div>
         </span>
       </div>
     </div>
@@ -165,7 +163,7 @@ function formatShortDate(iso) {
 export function renderRsvpSummaryAndList(state) {
   const c = PLATE_4_KONFIRMASI;
   const hadirCount = state.wishes.filter(
-    (w) => w.attendance === "InsyaAllah Hadir"
+    (w) => w.attendance === "Hadir" || w.attendance === "InsyaAllah Hadir"
   ).length;
 
   const isLive = state.rsvpMode === "redis" || state.rsvpMode === "upstash";
@@ -173,7 +171,7 @@ export function renderRsvpSummaryAndList(state) {
   const summaryHtml = `
     <div class="kicker" style="margin-bottom:0;">${escapeHtml(c.listHeading)} (${state.wishes.length})</div>
     <div class="rsvp-stats">
-      <span class="rsvp-stat-pill">${hadirCount} Hadir</span>
+      <span class="rsvp-stat-pill">${hadirCount} Keluarga</span>
       ${
         isLive
           ? `<span class="rsvp-live-dot" title="Tersimpan di Redis & tampil live untuk semua tamu">Live</span>`
@@ -190,11 +188,9 @@ export function renderRsvpSummaryAndList(state) {
           .map((w) => {
             const stamp = formatShortDate(w.createdAt);
             const badgeClass =
-              w.attendance === "Berhalangan Hadir"
-                ? "wish-badge wish-badge--muted"
-                : w.attendance === "Masih Diusahakan"
-                  ? "wish-badge wish-badge--warm"
-                  : "wish-badge";
+              w.attendance === "InsyaAllah Hadir"
+                ? "wish-badge wish-badge--warm"
+                : "wish-badge";
             return `
               <article class="wish-item">
                 <div class="wish-head">
@@ -236,7 +232,7 @@ function renderPlateKonfirmasi(state) {
       </div>
       <div>
         <label class="field-label" for="rsvp-message">${escapeHtml(c.messageLabel)}</label>
-        <textarea id="rsvp-message" name="message" class="field-textarea" required maxlength="400" placeholder="${escapeHtml(c.messagePlaceholder)}"></textarea>
+        <input id="rsvp-message" name="message" class="field-input" type="text" required maxlength="160" placeholder="${escapeHtml(c.messagePlaceholder)}" />
       </div>
       <div class="action-row" style="margin-top:2px;">
         <button type="submit" class="editorial-btn" id="btn-rsvp-submit"${state.rsvpSubmitting ? " disabled" : ""}>

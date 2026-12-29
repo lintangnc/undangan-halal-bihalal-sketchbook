@@ -12,9 +12,8 @@ export interface RsvpEntry {
 const REDIS_KEY = "halal_bihalal:rsvp:entries";
 const MAX_ENTRIES = 200;
 const ALLOWED_ATTENDANCE = new Set([
+  "Hadir",
   "InsyaAllah Hadir",
-  "Masih Diusahakan",
-  "Berhalangan Hadir",
 ]);
 
 type StorageBackend =
@@ -285,14 +284,14 @@ export async function POST(request: Request) {
   const rawAttendance = String(body.attendance ?? "").trim();
   const attendance = ALLOWED_ATTENDANCE.has(rawAttendance)
     ? rawAttendance
-    : "InsyaAllah Hadir";
+    : "Hadir";
   const message = String(body.message ?? "")
     .trim()
     .slice(0, 400);
 
   if (!name || !message) {
     return Response.json(
-      { ok: false, error: "Nama dan ucapan wajib diisi." },
+      { ok: false, error: "Nama dan jumlah kehadiran keluarga wajib diisi." },
       { status: 400 }
     );
   }

@@ -20,35 +20,32 @@ export const PLATE_4_KONFIRMASI = {
     "Mohon berkenan mengonfirmasi kehadiran Anda agar kami dapat menyiapkan tempat dan jamuan terbaik.",
 
   // Label & placeholder form
-  nameLabel: "Nama Lengkap / Keluarga",
-  namePlaceholder: "Nama Anda atau Keluarga",
+  nameLabel: "Nama Perwakilan Keluarga",
+  namePlaceholder: "Contoh: Keluarga Bpk. Hendra",
   attendanceLabel: "Status Kehadiran",
   attendanceOptions: [
+    "Hadir",
     "InsyaAllah Hadir",
-    "Masih Diusahakan",
-    "Berhalangan Hadir",
   ],
-  messageLabel: "Ucapan & Pesan Silaturahmi",
+  messageLabel: "Konfirmasi Jumlah Orang (Perwakilan Keluarga)",
   messagePlaceholder:
-    "Tuliskan ucapan Idulfitri, doa, atau pesan kehadiran Anda…",
+    "Contoh: 4 orang (Bpk, Ibu & 2 anak)",
   submitButton: "Kirim Konfirmasi Kehadiran",
-  successToast: "Terima kasih! Konfirmasi kehadiran Anda telah tercatat.",
-  listHeading: "Daftar Konfirmasi & Ucapan",
+  successToast: "Terima kasih! Konfirmasi kehadiran keluarga Anda telah tercatat.",
+  listHeading: "Daftar Konfirmasi Keluarga",
 
   // Ucapan contoh awal (tersimpan terpisah di browser pengunjung lewat localStorage)
   storageKey: "halal_bihalal_sketchbook_rsvp_v1",
   defaultWishes: [
     {
-      name: "Bpk. Hendra & Keluarga",
-      attendance: "InsyaAllah Hadir",
-      message:
-        "Taqabbalallahu minna wa minkum. Mohon maaf lahir dan batin, insyaAllah kami sekeluarga hadir menyambung silaturahmi.",
+      name: "Keluarga Bpk. Hendra",
+      attendance: "Hadir",
+      message: "4 orang (Bpk, Ibu & 2 anak)",
     },
     {
-      name: "Ibu Ratna Sari",
+      name: "Keluarga Ibu Ratna Sari",
       attendance: "InsyaAllah Hadir",
-      message:
-        "Selamat Hari Raya Idulfitri, semoga pertemuan Halal Bihalal ini membawa keberkahan dan kehangatan bagi kita semua.",
+      message: "2 orang (suami & istri)",
     },
   ],
 };

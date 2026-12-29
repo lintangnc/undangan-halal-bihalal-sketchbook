@@ -156,16 +156,16 @@
 
     <!-- Dock Navigasi Bawah -->
     <nav class="dock" aria-label="Navigasi Buku Sketsa Halal Bihalal">
-      <button type="button" class="dock-btn" id="btn-prev" aria-label="Plate Sebelumnya">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <button type="button" class="dock-btn dock-btn--prev" id="btn-prev" aria-label="Halaman Sebelumnya">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-        <span class="hide-mobile">Balik</span>
+        <span>Sebelumnya</span>
       </button>
-      <div class="dock-plate-readout" id="dock-readout">Plate I · Sampul</div>
-      <button type="button" class="dock-btn" id="btn-next" aria-label="Plate Berikutnya">
-        <span class="hide-mobile">Lanjut</span>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <div class="dock-plate-readout hide-mobile" id="dock-readout">Plate I · Sampul</div>
+      <button type="button" class="dock-btn dock-btn--next" id="btn-next" aria-label="Halaman Selanjutnya">
+        <span>Selanjutnya</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </button>
@@ -177,6 +177,33 @@
         Loupe
       </button>
     </nav>
+
+    <!-- Panduan Navigasi Setelah Splash Screen (Ramah Usia 50+) -->
+    <div class="swipe-guide" id="swipe-guide" role="dialog" aria-modal="false" aria-labelledby="swipe-guide-title" aria-hidden="true">
+      <div class="swipe-guide-card">
+        <div class="swipe-guide-motion" aria-hidden="true">
+          <svg class="swipe-arrow swipe-arrow--left" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="swipe-hand-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M18 11V6a2 2 0 00-4 0v4M14 10V4a2 2 0 00-4 0v6M10 10V6a2 2 0 00-4 0v8l-1.3-1.3a2 2 0 00-2.8 2.8l4.7 5.2A4 4 0 009.5 22H15a5 5 0 005-5v-4a2 2 0 00-2-2z" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Geser Layar</span>
+          </span>
+          <svg class="swipe-arrow swipe-arrow--right" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h2 class="swipe-guide-title" id="swipe-guide-title">Cara Membuka Halaman</h2>
+        <p class="swipe-guide-desc">
+          <strong>Geser layar ke kiri</strong> untuk pindah ke halaman berikutnya, atau tekan tombol <strong>Selanjutnya</strong> di bawah.
+        </p>
+        <button type="button" class="editorial-btn swipe-guide-btn" id="btn-swipe-guide-ok">
+          Mengerti, Mulai Membaca
+        </button>
+      </div>
+    </div>
 
     <!-- Laci Indeks Editorial -->
     <div class="index-backdrop" id="index-backdrop"></div>
