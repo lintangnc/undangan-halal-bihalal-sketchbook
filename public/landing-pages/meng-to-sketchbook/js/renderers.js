@@ -162,19 +162,27 @@ function formatShortDate(iso) {
   }
 }
 
-function renderPlateKonfirmasi(state) {
+export function renderRsvpSummaryAndList(state) {
   const c = PLATE_4_KONFIRMASI;
-  const prefillName = state.hasCustomGuest ? state.guestName : "";
-
-  const attendanceOptionsHtml = c.attendanceOptions
-    .map((opt) => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`)
-    .join("");
-
   const hadirCount = state.wishes.filter(
     (w) => w.attendance === "InsyaAllah Hadir"
   ).length;
 
-  const wishesHtml = state.rsvpLoading
+  const isLive = state.rsvpMode === "redis" || state.rsvpMode === "upstash";
+
+  const summaryHtml = `
+    <div class="kicker" style="margin-bottom:0;">${escapeHtml(c.listHeading)} (${state.wishes.length})</div>
+    <div class="rsvp-stats">
+      <span class="rsvp-stat-pill">${hadirCount} Hadir</span>
+      ${
+        isLive
+          ? `<span class="rsvp-live-dot" title="Tersimpan di Redis & tampil live untuk semua tamu">Live</span>`
+          : `<span class="rsvp-local-pill" title="Mode lokal browser (belum tersambung ke Redis)">Lokal</span>`
+      }
+    </div>
+  `;
+
+  const listHtml = state.rsvpLoading
     ? `<div class="wish-empty">Memuat daftar konfirmasi keluarga…</div>`
     : state.wishes.length === 0
       ? `<div class="wish-empty">Belum ada konfirmasi tercatat. Jadilah perwakilan keluarga pertama yang mengisi.</div>`
@@ -200,6 +208,19 @@ function renderPlateKonfirmasi(state) {
           })
           .join("");
 
+  return { summaryHtml, listHtml };
+}
+
+function renderPlateKonfirmasi(state) {
+  const c = PLATE_4_KONFIRMASI;
+  const prefillName = state.hasCustomGuest ? state.guestName : "";
+
+  const attendanceOptionsHtml = c.attendanceOptions
+    .map((opt) => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`)
+    .join("");
+
+  const { summaryHtml, listHtml } = renderRsvpSummaryAndList(state);
+
   return `
     <div class="kicker">${ORNAMENT_SVG}<span>${escapeHtml(c.kicker)}</span></div>
     <h2 class="plate-title">${escapeHtml(c.title)}</h2>
@@ -224,14 +245,8 @@ function renderPlateKonfirmasi(state) {
       </div>
     </form>
     <div class="hairline"></div>
-    <div class="rsvp-summary-row">
-      <div class="kicker" style="margin-bottom:0;">${escapeHtml(c.listHeading)} (${state.wishes.length})</div>
-      <div class="rsvp-stats">
-        <span class="rsvp-stat-pill">${hadirCount} Hadir</span>
-        ${state.rsvpMode === "upstash" ? `<span class="rsvp-live-dot" title="Tersinkronisasi ke semua tamu">Live</span>` : ""}
-      </div>
-    </div>
-    <div class="wishes-list" id="wishes-list">${wishesHtml}</div>
+    <div class="rsvp-summary-row" id="rsvp-summary-row">${summaryHtml}</div>
+    <div class="wishes-list" id="wishes-list">${listHtml}</div>
   `;
 }
 
