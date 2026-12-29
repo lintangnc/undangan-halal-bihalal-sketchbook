@@ -36,10 +36,39 @@ const newsreader = localFont({
   display: "swap",
 });
 
+function getSiteUrl(): URL {
+  const raw =
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : "http://localhost:3000");
+
+  return new URL(raw.startsWith("http") ? raw : `https://${raw}`);
+}
+
+const SITE_TITLE = "Undangan Halal Bihalal 1448 H — Silaturahmi";
+const SITE_DESCRIPTION =
+  "Sabtu, 27 Maret 2027 · 10.00 WIB - Selesai · Wajan Sunda Resto, Jl. TB Simatupang No. 51A, Jakarta Selatan. Klik untuk membuka undangan & konfirmasi kehadiran.";
+
 export const metadata: Metadata = {
-  title: "Undangan Halal BiHalal",
-  description:
-    "Undangan Halal Bi Halal",
+  metadataBase: getSiteUrl(),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    url: "/",
+    siteName: "Undangan Halal Bihalal 1448 H",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
