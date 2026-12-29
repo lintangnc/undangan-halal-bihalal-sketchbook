@@ -342,6 +342,20 @@ function bindRightPageHandlers() {
 
   const rsvpForm = document.getElementById("rsvp-form");
   if (rsvpForm) {
+    const attendanceSelect = document.getElementById("rsvp-attendance");
+    const messageInput = document.getElementById("rsvp-message");
+    if (attendanceSelect && messageInput) {
+      const syncAttendanceInput = () => {
+        const isAbsent = attendanceSelect.value === "Tidak Hadir";
+        messageInput.required = !isAbsent;
+        messageInput.placeholder = isAbsent
+          ? "Opsional: tulis pesan atau alasan berhalangan hadir"
+          : PLATE_4_KONFIRMASI.messagePlaceholder;
+      };
+      syncAttendanceInput();
+      attendanceSelect.addEventListener("change", syncAttendanceInput);
+    }
+
     rsvpForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (state.rsvpSubmitting) return;
@@ -351,7 +365,9 @@ function bindRightPageHandlers() {
       const attendance = String(
         fd.get("attendance") || PLATE_4_KONFIRMASI.attendanceOptions[0]
       );
-      const message = String(fd.get("message") || "").trim();
+      const rawMessage = String(fd.get("message") || "").trim();
+      const message =
+        rawMessage || (attendance === "Tidak Hadir" ? "Berhalangan hadir" : "");
       if (!name || !message) return;
 
       state.rsvpSubmitting = true;

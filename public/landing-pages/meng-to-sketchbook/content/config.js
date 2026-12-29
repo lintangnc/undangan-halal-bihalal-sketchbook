@@ -12,7 +12,7 @@ export const EVENT_CONFIG = {
   hijriLabel: "Syawal 1448 H · Silaturahmi & Maaf Lahir Batin",
   dateIso: "2027-03-27T10:00:00+07:00",
   dateDisplay: "Sabtu, 27 Maret 2027",
-  timeDisplay: "10.00 WIB - End",
+  timeDisplay: "10.00 WIB - Selesai",
 
   // Lokasi & Google Maps
   venueName: "Wajan Sunda Resto",

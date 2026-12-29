@@ -26,5 +26,5 @@ export const PLATE_1_SAMPUL = {
   primaryButton: "Buka Lokasi (Google Maps) ↗",
   secondaryButton: "Konfirmasi Kehadiran",
   tipText:
-    "Geser layar ke kiri/kanan atau tekan tombol Selanjutnya di bawah untuk membuka halaman berikutnya.",
+    "Geser layar ke kiri/kanan atau buka Daftar Isi di pojok kanan atas untuk berpindah halaman.",
 };

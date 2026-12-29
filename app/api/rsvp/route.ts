@@ -13,7 +13,7 @@ const REDIS_KEY = "halal_bihalal:rsvp:entries";
 const MAX_ENTRIES = 200;
 const ALLOWED_ATTENDANCE = new Set([
   "Hadir",
-  "InsyaAllah Hadir",
+  "Tidak Hadir",
 ]);
 
 type StorageBackend =
@@ -285,9 +285,11 @@ export async function POST(request: Request) {
   const attendance = ALLOWED_ATTENDANCE.has(rawAttendance)
     ? rawAttendance
     : "Hadir";
-  const message = String(body.message ?? "")
+  const rawMessage = String(body.message ?? "")
     .trim()
     .slice(0, 400);
+  const message =
+    rawMessage || (attendance === "Tidak Hadir" ? "Berhalangan hadir" : "");
 
   if (!name || !message) {
     return Response.json(

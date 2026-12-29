@@ -34,11 +34,17 @@ function renderPlateCover(state) {
     </div>
     <div class="detail-row" style="padding-bottom:6px;">
       <span class="detail-label">${escapeHtml(c.timeLabel)}</span>
-      <span class="detail-val"><strong>${escapeHtml(EVENT_CONFIG.dateDisplay)}</strong> · ${escapeHtml(EVENT_CONFIG.timeDisplay)}</span>
+      <span class="detail-val">
+        <strong>${escapeHtml(EVENT_CONFIG.dateDisplay)}</strong><br />
+        <span>${escapeHtml(EVENT_CONFIG.timeDisplay)}</span>
+      </span>
     </div>
     <div class="detail-row" style="border-bottom:0;padding-top:4px;padding-bottom:2px;">
       <span class="detail-label">Tempat</span>
-      <span class="detail-val"><strong>${escapeHtml(EVENT_CONFIG.venueName)}</strong> · ${escapeHtml(EVENT_CONFIG.fullAddress)}</span>
+      <span class="detail-val">
+        <strong>${escapeHtml(EVENT_CONFIG.venueName)}</strong><br />
+        <span>${escapeHtml(EVENT_CONFIG.fullAddress)}</span>
+      </span>
     </div>
     <div class="countdown-grid" id="countdown-grid" aria-label="Hitung mundur acara Halal Bihalal">
       <div class="countdown-cell"><span class="countdown-num" data-cd="d">--</span><span class="countdown-lbl">Hari</span></div>
@@ -86,10 +92,9 @@ function renderPlateFolio() {
     <h2 class="plate-title">${escapeHtml(c.title)}</h2>
     <p class="editorial-lead">${escapeHtml(c.lead)}</p>
     <div class="timeline">${itemsHtml}</div>
-    ${
-      c.nextButton
-        ? `<div class="action-row"><button type="button" class="editorial-btn editorial-btn--ghost" data-go-plate="2">${escapeHtml(c.nextButton)}</button></div>`
-        : ""
+    ${c.nextButton
+      ? `<div class="action-row"><button type="button" class="editorial-btn editorial-btn--ghost" data-go-plate="2">${escapeHtml(c.nextButton)}</button></div>`
+      : ""
     }
   `;
 }
@@ -163,7 +168,7 @@ function formatShortDate(iso) {
 export function renderRsvpSummaryAndList(state) {
   const c = PLATE_4_KONFIRMASI;
   const hadirCount = state.wishes.filter(
-    (w) => w.attendance === "Hadir" || w.attendance === "InsyaAllah Hadir"
+    (w) => w.attendance === "Hadir"
   ).length;
 
   const isLive = state.rsvpMode === "redis" || state.rsvpMode === "upstash";
@@ -171,12 +176,11 @@ export function renderRsvpSummaryAndList(state) {
   const summaryHtml = `
     <div class="kicker" style="margin-bottom:0;">${escapeHtml(c.listHeading)} (${state.wishes.length})</div>
     <div class="rsvp-stats">
-      <span class="rsvp-stat-pill">${hadirCount} Keluarga</span>
-      ${
-        isLive
-          ? `<span class="rsvp-live-dot" title="Tersimpan di Redis & tampil live untuk semua tamu">Live</span>`
-          : `<span class="rsvp-local-pill" title="Mode lokal browser (belum tersambung ke Redis)">Lokal</span>`
-      }
+      <span class="rsvp-stat-pill">${hadirCount} Hadir</span>
+      ${isLive
+      ? `<span class="rsvp-live-dot" title="Tersimpan di Redis & tampil live untuk semua tamu">Live</span>`
+      : `<span class="rsvp-local-pill" title="Mode lokal browser (belum tersambung ke Redis)">Lokal</span>`
+    }
     </div>
   `;
 
@@ -188,8 +192,8 @@ export function renderRsvpSummaryAndList(state) {
           .map((w) => {
             const stamp = formatShortDate(w.createdAt);
             const badgeClass =
-              w.attendance === "InsyaAllah Hadir"
-                ? "wish-badge wish-badge--warm"
+              w.attendance === "Tidak Hadir"
+                ? "wish-badge wish-badge--muted"
                 : "wish-badge";
             return `
               <article class="wish-item">
@@ -201,8 +205,8 @@ export function renderRsvpSummaryAndList(state) {
                 ${stamp ? `<div class="wish-time">${escapeHtml(stamp)}</div>` : ""}
               </article>
             `;
-          })
-          .join("");
+        })
+        .join("");
 
   return { summaryHtml, listHtml };
 }

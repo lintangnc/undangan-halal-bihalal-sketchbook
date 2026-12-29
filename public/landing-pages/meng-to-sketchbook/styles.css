@@ -1598,19 +1598,19 @@ body {
 }
 
 /* ======================================================
-   PANDUAN GESER SETELAH SPLASH SCREEN (RAMAH USIA 50+)
+   PANDUAN GESER SETELAH SPLASH SCREEN (POPUP KONSISTEN HP & DESKTOP)
 ====================================================== */
 .swipe-guide {
   position: fixed;
   inset: 0;
   z-index: 58;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  padding: 20px 16px 86px;
-  background: rgba(24, 19, 13, 0.34);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
+  padding: 20px 16px;
+  background: rgba(24, 19, 13, 0.38);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
   opacity: 0;
   pointer-events: none;
   transition: opacity 280ms ease;
@@ -1622,19 +1622,20 @@ body {
 }
 
 .swipe-guide-card {
-  width: min(390px, 100%);
+  width: min(360px, calc(100vw - 32px));
+  max-width: 360px;
   background: #fbf7ee;
   border: 1.5px solid rgba(74, 99, 81, 0.36);
-  border-radius: 12px;
-  padding: 18px 20px 16px;
+  border-radius: 14px;
+  padding: 20px 22px 18px;
   text-align: center;
-  box-shadow: 0 22px 48px rgba(24, 17, 10, 0.32);
-  transform: translateY(14px);
+  box-shadow: 0 24px 54px rgba(24, 17, 10, 0.34);
+  transform: scale(0.96) translateY(8px);
   transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .swipe-guide.is-visible .swipe-guide-card {
-  transform: translateY(0);
+  transform: scale(1) translateY(0);
 }
 
 .swipe-guide-motion {
@@ -1710,8 +1711,8 @@ body {
 @media (max-width: 860px) {
   .topbar { padding: 0 12px; height: 48px; }
   .topbar-brand small { display: none; }
-  .stage { padding: 50px 12px 86px; }
-  .book-rig { width: 100%; height: calc(100dvh - 138px); max-height: none; }
+  .stage { padding: 52px 12px 18px; }
+  .book-rig { width: 100%; height: calc(100dvh - 76px); max-height: none; }
   .book-cover { padding: 7px 8px 9px; }
   .book-cover::after, .book-gutter { display: none; }
   .book-spread {
@@ -1725,51 +1726,8 @@ body {
   .plate-canvas { padding: 4px; }
   .turn-leaf { width: 100%; }
 
-  /* Navigasi bawah mobile khusus ramah usia 50+: 2 tombol kiri & kanan besar */
-  .dock {
-    bottom: 12px;
-    width: calc(100vw - 24px);
-    max-width: 440px;
-    padding: 6px;
-    gap: 8px;
-    border-radius: 14px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .dock-btn--prev,
-  .dock-btn--next {
-    width: 100%;
-    min-height: 46px;
-    justify-content: center;
-    font-size: 0.86rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    border-radius: 10px;
-    padding: 10px 12px;
-  }
-
-  .dock-btn--prev {
-    background: rgba(255, 252, 245, 0.92);
-    border: 1.5px solid rgba(74, 99, 81, 0.34);
-    color: var(--ink);
-  }
-
-  .dock-btn--next {
-    background: var(--sage-dark);
-    border: 1.5px solid var(--sage-dark);
-    color: #f7f2e7;
-  }
-
-  .dock-btn--next:hover:not(:disabled) {
-    background: var(--accent-dark);
-    border-color: var(--accent-dark);
-  }
-
-  .dock-btn--prev:disabled,
-  .dock-btn--next:disabled {
-    opacity: 0.36;
-  }
+  /* Sembunyikan dock tombol Sebelumnya/Selanjutnya di HP agar tidak menutupi layar */
+  .dock { display: none !important; }
 
   .hide-mobile { display: none !important; }
   .form-row-2 { grid-template-columns: 1fr; }

@@ -25,7 +25,7 @@ export const PLATE_4_KONFIRMASI = {
   attendanceLabel: "Status Kehadiran",
   attendanceOptions: [
     "Hadir",
-    "InsyaAllah Hadir",
+    "Tidak Hadir",
   ],
   messageLabel: "Konfirmasi Jumlah Orang (Perwakilan Keluarga)",
   messagePlaceholder:
@@ -44,7 +44,7 @@ export const PLATE_4_KONFIRMASI = {
     },
     {
       name: "Keluarga Ibu Ratna Sari",
-      attendance: "InsyaAllah Hadir",
+      attendance: "Hadir",
       message: "2 orang (suami & istri)",
     },
   ],
