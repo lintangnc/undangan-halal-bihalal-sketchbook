@@ -6,7 +6,7 @@ import { EVENT_CONFIG } from "./config.js";
  * (Alamat lengkap & link Google Maps otomatis diambil dari content/config.js)
  */
 export const PLATE_3_ACARA = {
-  roman: "III",
+  roman: "II",
   shortTitle: "Rangkaian Acara",
   specimen: "RANGKAIAN ACARA",
   chapter: "RANGKAIAN ACARA & LOKASI",
@@ -23,12 +23,43 @@ export const PLATE_3_ACARA = {
     "Acara silaturahmi dilangsungkan dalam suasana hangat penuh kekeluargaan dengan rangkaian kegiatan berikut:",
 
   dateLabel: "Hari / Tgl",
-  timeLabel: "Waktu",
+  timeLabel: "Rundown",
   agenda: [
-    "10.00 · Registrasi & Sapa Hangat",
-    "10.30 · Pembukaan, Sambutan & Hikmah Syawal",
-    "11.15 · Ikrar Halal Bihalal & Ramah Tamah",
-    "12.00 · Jamuan Makan Siang & Foto Bersama",
+    {
+      time: "10.00 – 10.30",
+      text: "Para undangan hadir dan mengisi buku tamu",
+    },
+    {
+      time: "10.30 – 10.35",
+      text: "Pembukaan MC",
+    },
+    {
+      time: "10.35 – 10.45",
+      text: "Pembacaan Ayat Suci Al-Qur'an dan terjemahan (Atala dan Najwa)",
+    },
+    {
+      time: "10.45 – 11.05",
+      text: "Sambutan Shahibul Bait / Tuan Rumah, Tausiyah Singkat & Doa Bersama",
+    },
+    {
+      time: "11.05 – 12.00",
+      subitems: [
+        "1. Pemberian Souvenir",
+        "2. Musafahah (saling bersalaman)",
+        "3. Foto-foto",
+      ],
+    },
+    {
+      time: "12.00 – 13.00",
+      subitems: [
+        "1. Ramah Tamah / Makan Siang",
+        "2. Hiburan Organ Tunggal",
+      ],
+    },
+    {
+      time: "13.00",
+      text: "Penutup — Seluruh keluarga meninggalkan acara",
+    },
   ],
 
   locationTitle: "Lokasi & Alamat Lengkap",

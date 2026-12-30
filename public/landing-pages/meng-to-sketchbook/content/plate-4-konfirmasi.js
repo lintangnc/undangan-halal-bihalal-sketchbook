@@ -3,7 +3,7 @@
  * Edit label form, pilihan status kehadiran, dan ucapan awal di sini.
  */
 export const PLATE_4_KONFIRMASI = {
-  roman: "IV",
+  roman: "III",
   shortTitle: "List Kehadiran",
   specimen: "KONFIRMASI TAMU",
   chapter: "KONFIRMASI KEHADIRAN",
@@ -19,9 +19,18 @@ export const PLATE_4_KONFIRMASI = {
   lead:
     "Mohon berkenan mengonfirmasi kehadiran Anda agar kami dapat menyiapkan tempat dan jamuan terbaik.",
 
-  // Label & placeholder form
+  // Label & pilihan dropdown perwakilan keluarga
   nameLabel: "Nama Perwakilan Keluarga",
-  namePlaceholder: "Contoh: Keluarga Bpk. Hendra",
+  namePlaceholder: "— Pilih Perwakilan Keluarga —",
+  nameOptions: [
+    "Kel. Toha",
+    "Kel. Siti Salha",
+    "Kel. Tasdik",
+    "Kel. Rusa'i",
+    "Kel. Hidayat",
+    "Kel. Euis",
+    "Kel. Djuharah",
+  ],
   attendanceLabel: "Status Kehadiran",
   attendanceOptions: [
     "Hadir",
@@ -38,12 +47,12 @@ export const PLATE_4_KONFIRMASI = {
   storageKey: "halal_bihalal_sketchbook_rsvp_v1",
   defaultWishes: [
     {
-      name: "Keluarga Bpk. Hendra",
+      name: "Kel. Toha",
       attendance: "Hadir",
-      message: "4 orang (Bpk, Ibu & 2 anak)",
+      message: "4 orang (sekeluarga)",
     },
     {
-      name: "Keluarga Ibu Ratna Sari",
+      name: "Kel. Hidayat",
       attendance: "Hadir",
       message: "2 orang (suami & istri)",
     },

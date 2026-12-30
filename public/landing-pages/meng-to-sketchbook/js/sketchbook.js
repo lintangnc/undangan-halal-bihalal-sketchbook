@@ -2,6 +2,8 @@ import { EVENT_CONFIG } from "../content/config.js";
 import { PLATE_4_KONFIRMASI } from "../content/plate-4-konfirmasi.js";
 import { PLATES, renderRsvpSummaryAndList } from "./renderers.js";
 
+const RSVP_PLATE_INDEX = 2;
+
 const params = new URLSearchParams(window.location.search);
 const initialGuest = (
   params.get("to") ||
@@ -195,7 +197,7 @@ function showSwipeGuideAfterSplash() {
    SINKRONISASI LIVE RSVP (/api/rsvp -> Redis)
 ====================================================== */
 function patchRsvpListDom() {
-  if (state.plateIndex !== 3) return;
+  if (state.plateIndex !== RSVP_PLATE_INDEX) return;
   const summaryEl = document.getElementById("rsvp-summary-row");
   const listEl = document.getElementById("wishes-list");
   if (!summaryEl || !listEl) return;
@@ -234,9 +236,9 @@ async function fetchSharedRsvps({ silent = false } = {}) {
   }
 }
 
-// Auto-refresh live setiap 5 detik saat tamu berada di Plate IV dan tab aktif
+// Auto-refresh live setiap 5 detik saat tamu berada di Plate RSVP dan tab aktif
 const rsvpPollInterval = window.setInterval(() => {
-  if (!state.hidden && state.plateIndex === 3 && !state.rsvpSubmitting) {
+  if (!state.hidden && state.plateIndex === RSVP_PLATE_INDEX && !state.rsvpSubmitting) {
     fetchSharedRsvps({ silent: true });
   }
 }, 5000);
@@ -257,7 +259,7 @@ function applyPlateContent(index, animateContent) {
   el.leftFolio.textContent = `hal. ${String(index * 2 + 1).padStart(2, "0")}`;
 
   el.rightChapter.textContent = plate.chapter;
-  el.rightPageNum.textContent = `${plate.roman} / IV`;
+  el.rightPageNum.textContent = `${plate.roman} / III`;
   el.rightContent.innerHTML = plate.renderRight(state);
   el.rightContent.scrollTop = 0;
   el.rightFooter.textContent = plate.footer;
@@ -282,7 +284,7 @@ function applyPlateContent(index, animateContent) {
   syncIndexActiveState();
   updateLoupeProjection();
 
-  if (index === 3) {
+  if (index === RSVP_PLATE_INDEX) {
     fetchSharedRsvps({ silent: true });
   }
 }
@@ -403,7 +405,7 @@ function bindRightPageHandlers() {
         }
 
         state.rsvpSubmitting = false;
-        el.rightContent.innerHTML = PLATES[3].renderRight(state);
+        el.rightContent.innerHTML = PLATES[RSVP_PLATE_INDEX].renderRight(state);
         bindRightPageHandlers();
         showToast(PLATE_4_KONFIRMASI.successToast);
       } catch (err) {
@@ -643,7 +645,7 @@ function onKeyDown(e) {
     dismissSwipeGuide();
     toggleIndexDrawer(false);
     if (state.loupeVisible) setLoupeVisible(false);
-  } else if (/^[1-4]$/.test(e.key)) {
+  } else if (/^[1-3]$/.test(e.key)) {
     goToPlate(Number(e.key) - 1);
   }
 }

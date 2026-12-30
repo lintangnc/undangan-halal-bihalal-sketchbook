@@ -10,8 +10,8 @@ export const PLATE_1_SAMPUL = {
   specimen: "",
   chapter: "UNDANGAN HALAL BIHALAL",
   image: "meng-to-sketchbook/plate-01-hb-cover.jpg",
-  alt: "Ilustrasi cat air gerbang botani Halal Bihalal dengan lentera Syawal, anyaman ketupat, melati, dan ranting zaitun",
-  stamp: "Lentera Syawal & Ketupat Zaitun",
+  alt: "Ilustrasi cat air gapura botani Syawal dengan lentera, ketupat, dan saung kayu Wajan Sunda di baliknya",
+  stamp: "Gapura Syawal & Saung Silaturahmi",
   caption: "Gerbang silaturahmi",
   footer: `· ${EVENT_CONFIG.dateDisplay}`,
 

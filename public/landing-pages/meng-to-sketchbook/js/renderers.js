@@ -1,6 +1,5 @@
 import { EVENT_CONFIG } from "../content/config.js";
 import { PLATE_1_SAMPUL } from "../content/plate-1-sampul.js";
-import { PLATE_2_FOLIO } from "../content/plate-2-folio.js";
 import { PLATE_3_ACARA } from "../content/plate-3-acara.js";
 import { PLATE_4_KONFIRMASI } from "../content/plate-4-konfirmasi.js";
 
@@ -65,62 +64,48 @@ function renderPlateCover(state) {
         </svg>
         <span>${escapeHtml(c.primaryButton)}</span>
       </a>
-      <button type="button" class="editorial-btn editorial-btn--ghost" data-go-plate="3">${escapeHtml(c.secondaryButton)}</button>
+      <button type="button" class="editorial-btn editorial-btn--ghost" data-go-plate="2">${escapeHtml(c.secondaryButton)}</button>
     </div>
-    <p style="margin-top:12px;font-size:0.75rem;color:var(--ink-muted);font-style:italic;">
+    <p style="margin-top:10px;font-size:0.78rem;color:var(--ink-muted);font-style:italic;">
       ${escapeHtml(c.tipText)}
     </p>
-  `;
-}
-
-function renderPlateFolio() {
-  const c = PLATE_2_FOLIO;
-  const itemsHtml = c.items
-    .map(
-      (item) => `
-        <div class="timeline-item">
-          <div class="timeline-year">${escapeHtml(item.label)}</div>
-          <div class="timeline-heading">${escapeHtml(item.heading)}</div>
-          <p class="timeline-desc">${escapeHtml(item.description)}</p>
-        </div>
-      `
-    )
-    .join("");
-
-  return `
-    <div class="kicker">${ORNAMENT_SVG}<span>${escapeHtml(c.kicker)}</span></div>
-    <h2 class="plate-title">${escapeHtml(c.title)}</h2>
-    <p class="editorial-lead">${escapeHtml(c.lead)}</p>
-    <div class="timeline">${itemsHtml}</div>
-    ${c.nextButton
-      ? `<div class="action-row"><button type="button" class="editorial-btn editorial-btn--ghost" data-go-plate="2">${escapeHtml(c.nextButton)}</button></div>`
-      : ""
-    }
   `;
 }
 
 function renderPlateAcara() {
   const c = PLATE_3_ACARA;
   const agendaHtml = c.agenda
-    .map((line) => `<span>${escapeHtml(line)}</span>`)
+    .map((entry) => {
+      if (typeof entry === "string") {
+        return `<div class="rundown-item"><span class="rundown-desc">${escapeHtml(entry)}</span></div>`;
+      }
+      const bodyHtml = Array.isArray(entry.subitems)
+        ? `<div class="rundown-sublist">${entry.subitems
+            .map((sub) => `<div>${escapeHtml(sub)}</div>`)
+            .join("")}</div>`
+        : `<span class="rundown-desc">${escapeHtml(entry.text || "")}</span>`;
+      return `
+        <div class="rundown-item">
+          <span class="rundown-time">${escapeHtml(entry.time)}</span>
+          ${bodyHtml}
+        </div>
+      `;
+    })
     .join("");
 
   return `
     <div class="kicker">${ORNAMENT_SVG}<span>${escapeHtml(c.kicker)}</span></div>
     <h2 class="plate-title">${escapeHtml(c.title)}</h2>
-    <p class="editorial-lead">${escapeHtml(c.lead)}</p>
+    <p class="editorial-lead" style="margin-bottom:10px;">${escapeHtml(c.lead)}</p>
     <div class="detail-list">
       <div class="detail-row">
         <span class="detail-label">${escapeHtml(c.dateLabel)}</span>
-        <span class="detail-val"><strong>${escapeHtml(EVENT_CONFIG.dateDisplay)}</strong></span>
+        <span class="detail-val"><strong>${escapeHtml(EVENT_CONFIG.dateDisplay)}</strong> · ${escapeHtml(EVENT_CONFIG.timeDisplay)}</span>
       </div>
-      <div class="detail-row" style="border-bottom:0;padding-bottom:2px;">
-        <span class="detail-label">${escapeHtml(c.timeLabel)}</span>
-        <span class="detail-val">
-          <strong>${escapeHtml(EVENT_CONFIG.timeDisplay)}</strong>
-          <div class="agenda-mini">${agendaHtml}</div>
-        </span>
-      </div>
+    </div>
+    <div class="rundown-block">
+      <div class="detail-label" style="margin-bottom:6px;">${escapeHtml(c.timeLabel)} Acara</div>
+      <div class="rundown-list">${agendaHtml}</div>
     </div>
 
     <div class="location-card">
@@ -189,13 +174,13 @@ export function renderRsvpSummaryAndList(state) {
     : state.wishes.length === 0
       ? `<div class="wish-empty">Belum ada konfirmasi tercatat. Jadilah perwakilan keluarga pertama yang mengisi.</div>`
       : state.wishes
-          .map((w) => {
-            const stamp = formatShortDate(w.createdAt);
-            const badgeClass =
-              w.attendance === "Tidak Hadir"
-                ? "wish-badge wish-badge--muted"
-                : "wish-badge";
-            return `
+        .map((w) => {
+          const stamp = formatShortDate(w.createdAt);
+          const badgeClass =
+            w.attendance === "Tidak Hadir"
+              ? "wish-badge wish-badge--muted"
+              : "wish-badge";
+          return `
               <article class="wish-item">
                 <div class="wish-head">
                   <span class="wish-author">${escapeHtml(w.name)}</span>
@@ -213,7 +198,21 @@ export function renderRsvpSummaryAndList(state) {
 
 function renderPlateKonfirmasi(state) {
   const c = PLATE_4_KONFIRMASI;
-  const prefillName = state.hasCustomGuest ? state.guestName : "";
+  const normalizedGuest = state.hasCustomGuest
+    ? state.guestName.trim().toLowerCase()
+    : "";
+
+  const matchedOption = (c.nameOptions || []).find(
+    (opt) => opt.toLowerCase() === normalizedGuest
+  );
+
+  const familyOptionsHtml = [
+    `<option value="" disabled${matchedOption ? "" : " selected"}>${escapeHtml(c.namePlaceholder)}</option>`,
+    ...(c.nameOptions || []).map(
+      (opt) =>
+        `<option value="${escapeHtml(opt)}"${matchedOption === opt ? " selected" : ""}>${escapeHtml(opt)}</option>`
+    ),
+  ].join("");
 
   const attendanceOptionsHtml = c.attendanceOptions
     .map((opt) => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`)
@@ -228,7 +227,7 @@ function renderPlateKonfirmasi(state) {
     <form class="rsvp-form" id="rsvp-form">
       <div>
         <label class="field-label" for="rsvp-name">${escapeHtml(c.nameLabel)}</label>
-        <input id="rsvp-name" name="name" class="field-input" type="text" required maxlength="80" placeholder="${escapeHtml(c.namePlaceholder)}" value="${escapeHtml(prefillName)}" />
+        <select id="rsvp-name" name="name" class="field-select" required>${familyOptionsHtml}</select>
       </div>
       <div>
         <label class="field-label" for="rsvp-attendance">${escapeHtml(c.attendanceLabel)}</label>
@@ -252,7 +251,6 @@ function renderPlateKonfirmasi(state) {
 
 export const PLATES = [
   { ...PLATE_1_SAMPUL, renderRight: renderPlateCover },
-  { ...PLATE_2_FOLIO, renderRight: renderPlateFolio },
   { ...PLATE_3_ACARA, renderRight: renderPlateAcara },
   { ...PLATE_4_KONFIRMASI, renderRight: renderPlateKonfirmasi },
 ];

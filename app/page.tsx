@@ -6,8 +6,6 @@ export default function Home() {
       <SketchbookInvitationScene
         title="Undangan Halal Bi Halal"
         sourceUrl="/landing-pages/meng-to-sketchbook.html"
-        headingFont="Instrument Serif"
-        bodyFont="Newsreader"
       />
     </main>
   );
