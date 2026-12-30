@@ -263,6 +263,7 @@ function applyPlateContent(index, animateContent) {
   el.rightContent.innerHTML = plate.renderRight(state);
   el.rightContent.scrollTop = 0;
   if (window.innerWidth <= 860) {
+    if (el.atelier) el.atelier.scrollTop = 0;
     window.scrollTo({ top: 0, behavior: "auto" });
   }
   el.rightFooter.textContent = plate.footer;
