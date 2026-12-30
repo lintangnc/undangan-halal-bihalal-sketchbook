@@ -7,9 +7,7 @@ import { EVENT_CONFIG } from "./config.js";
  */
 export const PLATE_3_ACARA = {
   roman: "II",
-  shortTitle: "Rangkaian Acara",
-  specimen: "RANGKAIAN ACARA",
-  chapter: "RANGKAIAN ACARA & LOKASI",
+
   image: "meng-to-sketchbook/plate-03-hb-acara.jpg",
   alt: "Sketsa arsitektur Pendopo Halal Bihalal bermandikan cahaya pagi dengan lentera kuningan dan tanaman melati",
   stamp: "Wajan Sunda Resto · 10.00 WIB",

@@ -4,12 +4,9 @@
  */
 export const PLATE_4_KONFIRMASI = {
   roman: "III",
-  shortTitle: "List Kehadiran",
-  specimen: "KONFIRMASI TAMU",
-  chapter: "KONFIRMASI KEHADIRAN",
   image: "meng-to-sketchbook/plate-09-rsvp.jpg",
   alt: "Sketsa buku tamu kertas katun terbuka bersama pena tinta kuningan, botol tinta sepia, dan bunga melati",
-  stamp: "Pena Sepia & Buku Tamu Syawal",
+  stamp: "Buku Tamu",
   caption: "Catatan Kehadiran",
   footer: "Terima Kasih Atas Kehadiran & Silaturahmi Anda",
 
