@@ -35,7 +35,7 @@ export const PLATE_3_ACARA = {
     },
     {
       time: "10.35 – 10.45",
-      text: "Pembacaan Ayat Suci Al-Qur'an dan terjemahan (Atala dan Najwa)",
+      text: "Pembacaan Ayat Suci Al-Qur'an dan terjemahan",
     },
     {
       time: "10.45 – 11.05",
@@ -45,8 +45,9 @@ export const PLATE_3_ACARA = {
       time: "11.05 – 12.00",
       subitems: [
         "1. Pemberian Souvenir",
-        "2. Musafahah (saling bersalaman)",
-        "3. Foto-foto",
+        "2. Sesi Games",
+        "3. Musafahah (saling bersalaman)",
+        "4. Foto Bersama"
       ],
     },
     {
