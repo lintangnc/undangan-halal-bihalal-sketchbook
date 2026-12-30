@@ -223,7 +223,7 @@ function renderPlateKonfirmasi(state) {
   return `
     <div class="kicker">${ORNAMENT_SVG}<span>${escapeHtml(c.kicker)}</span></div>
     <h2 class="plate-title">${escapeHtml(c.title)}</h2>
-    <p class="editorial-lead" style="margin-bottom:10px;">${escapeHtml(c.lead)}</p>
+    ${c.lead ? `<p class="editorial-lead" style="margin-bottom:10px;">${escapeHtml(c.lead)}</p>` : ""}
     <form class="rsvp-form" id="rsvp-form">
       <div>
         <label class="field-label" for="rsvp-name">${escapeHtml(c.nameLabel)}</label>

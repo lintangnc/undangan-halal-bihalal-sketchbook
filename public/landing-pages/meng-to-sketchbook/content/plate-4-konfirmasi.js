@@ -13,8 +13,6 @@ export const PLATE_4_KONFIRMASI = {
   // Teks halaman kanan
   kicker: "Konfirmasi Tamu",
   title: "Konfirmasi Kehadiran",
-  lead:
-    "Mohon berkenan mengonfirmasi kehadiran Anda agar kami dapat menyiapkan tempat dan jamuan terbaik.",
 
   // Label & pilihan dropdown perwakilan keluarga
   nameLabel: "Nama Perwakilan Keluarga",
