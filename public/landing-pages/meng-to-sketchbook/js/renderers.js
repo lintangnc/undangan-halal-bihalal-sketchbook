@@ -23,14 +23,14 @@ function renderPlateCover(state) {
   const c = PLATE_1_SAMPUL;
   return `
     <div class="kicker">${ORNAMENT_SVG}<span>${escapeHtml(c.kicker)}</span></div>
-    <h1 class="display-title">${escapeHtml(c.title)}</h1>
-    <p class="editorial-lead">
-      <em>${escapeHtml(c.greetingItalic)}</em> ${escapeHtml(c.openingText)}
-    </p>
+    ${c.greeting ? `<p class="cover-salam">${escapeHtml(c.greeting)}</p>` : ""}
     <div class="guest-card">
       <div class="guest-card-label">${escapeHtml(c.guestLabel)}</div>
       <div class="guest-card-name" id="cover-guest-name">${escapeHtml(state.guestName)}</div>
     </div>
+    <p class="editorial-lead" style="margin-bottom:12px;">
+      ${escapeHtml(c.openingText)}
+    </p>
     <div class="detail-row" style="padding-bottom:6px;">
       <span class="detail-label">${escapeHtml(c.timeLabel)}</span>
       <span class="detail-val">

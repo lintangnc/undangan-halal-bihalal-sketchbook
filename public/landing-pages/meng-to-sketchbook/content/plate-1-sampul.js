@@ -16,12 +16,11 @@ export const PLATE_1_SAMPUL = {
   footer: `· ${EVENT_CONFIG.dateDisplay}`,
 
   // Teks halaman kanan
-  kicker: `Undangan Silaturahmi `,
-  title: EVENT_CONFIG.eventTitle,
-  greetingItalic: "Taqabbalallahu minna wa minkum, Minal 'Aidin wal Faizin.",
+  kicker: "Undangan Silaturahmi",
+  greeting: "Assalaamu'alaikum warahmatullaahi wabarakaatuh",
+  guestLabel: "Kepada yang terhormat:",
   openingText:
-    "Dengan penuh rasa syukur, kami mengundang Anda untuk hadir merajut kembali kehangatan silaturahmi dan saling memaafkan di hari yang fitri.",
-  guestLabel: "Kepada Yang Terhormat",
+    "Dalam rangka mempererat tali silaturahmi keluarga besar Hj. Siti Rokayah dan dengan memohon rahmat dan ridho Allah SWT, kami mengundang Saudara-Saudara kami untuk hadir dalam acara Halal Bi Halal Idul Fitri 1448 H yang InsyaAllah akan diselenggarakan pada :",
   timeLabel: "Waktu",
   primaryButton: "Buka Lokasi (Google Maps) ↗",
   secondaryButton: "Konfirmasi Kehadiran",

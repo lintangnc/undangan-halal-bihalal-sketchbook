@@ -39,7 +39,7 @@ export const PLATE_3_ACARA = {
     },
     {
       time: "10.45 – 11.05",
-      text: "Sambutan Shahibul Bait / Tuan Rumah, Tausiyah Singkat & Doa Bersama",
+      text: "Sambutan Shahibul Bait, Tausiyah Singkat dan Do'a",
     },
     {
       time: "11.05 – 12.00",
