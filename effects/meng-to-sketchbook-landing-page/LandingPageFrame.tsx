@@ -16,7 +16,7 @@ export interface LandingPageFrameProps {
 }
 
 const IFRAME_SANDBOX =
-  "allow-forms allow-modals allow-downloads allow-popups allow-scripts allow-same-origin";
+  "allow-forms allow-modals allow-downloads allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation allow-scripts allow-same-origin";
 
 export function LandingPageFrame({
   title,
