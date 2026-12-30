@@ -250,15 +250,18 @@ function applyPlateContent(index, animateContent) {
   const plate = PLATES[index];
   state.plateIndex = index;
 
+  const plateLabel = plate.shortTitle || plate.title || plate.kicker || `Plate ${plate.roman}`;
+
   el.leftRoman.textContent = `PLATE ${plate.roman}`;
-  el.leftSpecimen.textContent = plate.specimen;
+  el.leftSpecimen.textContent = plate.specimen || "";
   el.plateImage.src = plate.image;
-  el.plateImage.alt = plate.alt;
-  el.plateStamp.textContent = plate.stamp;
-  el.leftCaption.textContent = plate.caption;
+  el.plateImage.alt = plate.alt || "";
+  el.plateStamp.textContent = plate.stamp || "";
+  el.plateStamp.style.display = plate.stamp ? "" : "none";
+  el.leftCaption.textContent = plate.caption || "";
   el.leftFolio.textContent = `hal. ${String(index * 2 + 1).padStart(2, "0")}`;
 
-  el.rightChapter.textContent = plate.chapter;
+  el.rightChapter.textContent = plate.chapter || plate.kicker || "";
   el.rightPageNum.textContent = `${plate.roman} / III`;
   el.rightContent.innerHTML = plate.renderRight(state);
   el.rightContent.scrollTop = 0;
@@ -266,7 +269,7 @@ function applyPlateContent(index, animateContent) {
     if (el.atelier) el.atelier.scrollTop = 0;
     window.scrollTo({ top: 0, behavior: "auto" });
   }
-  el.rightFooter.textContent = plate.footer;
+  el.rightFooter.textContent = plate.footer || "";
   el.rightFolio.textContent = `hal. ${String(index * 2 + 2).padStart(2, "0")}`;
 
   if (animateContent && !state.reducedMotion) {
@@ -277,7 +280,7 @@ function applyPlateContent(index, animateContent) {
     el.rightContent.classList.add("is-entering");
   }
 
-  el.dockReadout.textContent = `Plate ${plate.roman} · ${plate.shortTitle}`;
+  el.dockReadout.textContent = `Plate ${plate.roman} · ${plateLabel}`;
   el.btnPrev.disabled = index === 0;
   el.btnNext.disabled = index === PLATES.length - 1;
   el.cornerPrev.disabled = index === 0;
@@ -430,18 +433,20 @@ function bindRightPageHandlers() {
    DAFTAR ISI (INDEKS EDITORIAL)
 ====================================================== */
 function buildEditorialIndex() {
-  el.indexList.innerHTML = PLATES.map(
-    (p, i) => `
+  el.indexList.innerHTML = PLATES.map((p, i) => {
+    const label = p.shortTitle || p.title || p.kicker || `Halaman ${p.roman}`;
+    const sub = p.stamp || p.caption || "";
+    return `
       <button type="button" class="index-item" data-index-plate="${i}">
         <img class="index-thumb" src="${p.image}" alt="" loading="lazy" />
         <span>
-          <span class="index-item-title">${p.shortTitle}</span>
-          <span class="index-item-sub">${p.stamp}</span>
+          <span class="index-item-title">${label}</span>
+          ${sub ? `<span class="index-item-sub">${sub}</span>` : ""}
         </span>
         <span class="index-item-roman">${p.roman}</span>
       </button>
-    `
-  ).join("");
+    `;
+  }).join("");
 
   el.indexList.querySelectorAll("[data-index-plate]").forEach((btn) => {
     btn.addEventListener("click", () => {
