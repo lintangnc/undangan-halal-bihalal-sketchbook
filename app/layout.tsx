@@ -48,9 +48,9 @@ function getSiteUrl(): URL {
   return new URL(raw.startsWith("http") ? raw : `https://${raw}`);
 }
 
-const SITE_TITLE = "Undangan Halal Bihalal 1448 H — Silaturahmi";
+const SITE_TITLE = "Undangan Halal Bi Halal 1448 H — Kel. Besar Hj. Siti Rokayah";
 const SITE_DESCRIPTION =
-  "Sabtu, 27 Maret 2027 · 10.00 WIB - Selesai · Wajan Sunda Resto, Jl. TB Simatupang No. 51A, Jakarta Selatan. Klik untuk membuka undangan & konfirmasi kehadiran.";
+  "Assalaamu'alaikum warahmatullaahi wabarakaatuh. Mengundang Saudara kami Kel. Besar Hj. Siti Rokayah — Sabtu, 27 Maret 2027 (10.00 WIB - Selesai) di Wajan Sunda Resto, Jakarta Selatan.";
 
 export const metadata: Metadata = {
   metadataBase: getSiteUrl(),
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "id_ID",
     url: "/",
-    siteName: "Undangan Halal Bihalal 1448 H",
+    siteName: "Halal Bi Halal Kel. Besar Hj. Siti Rokayah",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },

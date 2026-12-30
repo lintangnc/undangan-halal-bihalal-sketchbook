@@ -25,5 +25,5 @@ export const EVENT_CONFIG = {
   icsFilename: "undangan-halal-bihalal.ics",
 
   // Nama tamu default jika URL tidak memakai ?to=Nama+Tamu
-  defaultGuestName: "Saudara Kami Kel. Hj. Siti Rokayah",
+  defaultGuestName: "Saudara Kami Kel. Besar Hj. Siti Rokayah",
 };
