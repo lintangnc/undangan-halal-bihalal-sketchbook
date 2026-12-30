@@ -81,8 +81,8 @@ function renderPlateAcara() {
       }
       const bodyHtml = Array.isArray(entry.subitems)
         ? `<div class="rundown-sublist">${entry.subitems
-            .map((sub) => `<div>${escapeHtml(sub)}</div>`)
-            .join("")}</div>`
+          .map((sub) => `<div>${escapeHtml(sub)}</div>`)
+          .join("")}</div>`
         : `<span class="rundown-desc">${escapeHtml(entry.text || "")}</span>`;
       return `
         <div class="rundown-item">
@@ -100,7 +100,7 @@ function renderPlateAcara() {
     <div class="detail-list">
       <div class="detail-row">
         <span class="detail-label">${escapeHtml(c.dateLabel)}</span>
-        <span class="detail-val"><strong>${escapeHtml(EVENT_CONFIG.dateDisplay)}</strong> · ${escapeHtml(EVENT_CONFIG.timeDisplay)}</span>
+        <span class="detail-val"><strong>${escapeHtml(EVENT_CONFIG.dateDisplay)}</strong></span>
       </div>
     </div>
     <div class="rundown-block">

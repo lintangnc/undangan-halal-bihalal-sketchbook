@@ -1856,37 +1856,125 @@ body {
 }
 
 @media (max-width: 860px) {
-  .topbar { padding: 0 12px; height: 46px; }
-  .topbar-brand small { display: none; }
+  /* Aktifkan scroll halaman penuh di semua tipe HP agar seluruh isi terbaca mulus */
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .atelier {
+    height: auto;
+    min-height: 100dvh;
+    justify-content: flex-start;
+    overflow-x: hidden;
+    overflow-y: visible;
+  }
+
+  .lantern-glow,
+  .lantern-pendant,
+  .botanical-shadow,
+  .syawal-motes {
+    position: fixed;
+  }
+
+  .topbar {
+    padding: 0 12px;
+    height: 48px;
+  }
+
+  .topbar-brand small {
+    display: none;
+  }
+
   .stage {
+    height: auto;
+    min-height: 100dvh;
     align-items: flex-start;
-    padding: 46px 10px 10px;
+    padding: 56px 12px 28px;
+    perspective: none;
   }
+
   .book-rig {
-    width: 100%;
-    height: calc((100dvh - 58px) / 0.85);
+    width: min(94%, 520px);
+    height: auto;
     max-height: none;
-    transform-origin: top center;
+    transform: none !important;
+    animation: none;
   }
-  .book-cover { padding: 7px 8px 9px; }
-  .book-cover::after, .book-gutter { display: none; }
+
+  .book-cover {
+    height: auto;
+    padding: 7px 8px 9px;
+  }
+
+  .book-cover::after,
+  .book-gutter {
+    display: none;
+  }
+
   .book-spread {
-    grid-template-columns: 1fr;
-    grid-template-rows: 30% 70%;
-    box-shadow: 0 4px 12px rgba(28, 19, 10, 0.16);
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(28, 19, 10, 0.16);
   }
-  .page--left { padding: 8px 14px 6px; border-bottom: 1px solid var(--ink-faint); }
-  .page--right { padding: 10px 16px 10px; }
-  .page-scroll { padding: 10px 4px 28px 2px; }
-  .page-meta-bottom { display: none; }
-  .plate-canvas { padding: 2px; }
-  .turn-leaf { width: 100%; }
+
+  .page {
+    height: auto;
+    overflow: visible;
+  }
+
+  .page--left {
+    padding: 10px 14px 8px;
+    border-bottom: 1px solid var(--ink-faint);
+  }
+
+  .page--right {
+    padding: 12px 16px 20px;
+  }
+
+  .plate-canvas {
+    flex: none;
+    height: clamp(210px, 34vh, 300px);
+    padding: 4px;
+  }
+
+  .page-scroll {
+    flex: none;
+    overflow: visible;
+    padding: 12px 0 8px;
+  }
+
+  .wishes-list {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .page-meta-bottom {
+    display: none;
+  }
+
+  .turn-leaf {
+    width: 100%;
+  }
 
   /* Sembunyikan dock tombol Sebelumnya/Selanjutnya di HP agar tidak menutupi layar */
-  .dock { display: none !important; }
+  .dock {
+    display: none !important;
+  }
 
-  .hide-mobile { display: none !important; }
-  .form-row-2 { grid-template-columns: 1fr; }
+  .hide-mobile {
+    display: none !important;
+  }
+
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

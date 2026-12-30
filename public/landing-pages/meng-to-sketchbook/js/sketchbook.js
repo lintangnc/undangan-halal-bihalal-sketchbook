@@ -262,6 +262,9 @@ function applyPlateContent(index, animateContent) {
   el.rightPageNum.textContent = `${plate.roman} / III`;
   el.rightContent.innerHTML = plate.renderRight(state);
   el.rightContent.scrollTop = 0;
+  if (window.innerWidth <= 860) {
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
   el.rightFooter.textContent = plate.footer;
   el.rightFolio.textContent = `hal. ${String(index * 2 + 2).padStart(2, "0")}`;
 
